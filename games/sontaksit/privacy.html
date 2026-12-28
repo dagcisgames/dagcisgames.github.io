@@ -3,143 +3,344 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dagci's Games | Bağımsız Mobil Oyun Stüdyosu</title>
+    <title>Gizlilik Politikası | Dagci's Games</title>
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; }
         body {
             font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            background: radial-gradient(circle at top, #1e293b 0%, #0f172a 70%);
-            color: #f8fafc;
+            background: radial-gradient(circle at top, #1e293b 0%, #0b1120 70%);
+            color: #e2e8f0;
+            line-height: 1.68;
             min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            padding: 32px 20px;
-            text-align: center;
+            padding: 28px 16px 60px;
         }
-        .card {
-            max-width: 640px;
-            width: 100%;
-            background: rgba(15, 23, 42, 0.85);
-            border: 1px solid #334155;
-            border-radius: 20px;
-            padding: 40px 28px;
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+        .wrapper {
+            max-width: 840px;
+            margin: 0 auto;
         }
-        .logo {
-            width: 120px;
-            height: 120px;
-            object-fit: cover;
-            background-color: transparent;
-            padding: 0px;
-            border-radius: 24px;
-            margin-bottom: 18px;
-            border: 2px solid #f97316;
-            box-shadow: 0 10px 25px rgba(249, 115, 22, 0.25);
-        }
-        h1 {
-            font-size: 2.3rem;
-            color: #f97316;
-            letter-spacing: 0.5px;
-            margin-bottom: 8px;
-        }
-        .subtitle {
-            color: #94a3b8;
-            font-size: 1rem;
-            margin-bottom: 28px;
-        }
-        .game-box {
-            background: #1e293b;
-            border: 1px solid #334155;
-            border-radius: 14px;
-            padding: 20px;
-            margin-bottom: 28px;
-            text-align: left;
-        }
-        .badge {
-            display: inline-block;
-            background: rgba(249, 115, 22, 0.15);
-            color: #fb923c;
-            border: 1px solid rgba(249, 115, 22, 0.4);
-            font-size: 0.78rem;
-            font-weight: 600;
-            padding: 4px 10px;
-            border-radius: 999px;
-            margin-bottom: 10px;
-        }
-        .game-box h2 {
-            font-size: 1.35rem;
-            color: #f8fafc;
-            margin-bottom: 8px;
-        }
-        .game-box p {
-            color: #cbd5e1;
-            font-size: 0.96rem;
-            line-height: 1.55;
-        }
-        .links {
+        .topbar {
             display: flex;
             flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
             gap: 12px;
-            justify-content: center;
-            margin-bottom: 26px;
+            margin-bottom: 20px;
         }
-        .btn {
-            display: inline-block;
-            padding: 11px 20px;
-            border-radius: 10px;
+        .back-link {
+            color: #94a3b8;
             text-decoration: none;
-            font-weight: 600;
-            font-size: 0.95rem;
-            transition: transform 0.15s ease, opacity 0.15s ease;
+            font-size: 0.94rem;
+            font-weight: 500;
+            transition: color 0.15s ease;
         }
-        .btn:hover { transform: translateY(-2px); opacity: 0.92; }
-        .btn-primary {
+        .back-link:hover { color: #f8fafc; }
+        .lang-toggle {
+            display: inline-flex;
+            background: #0f172a;
+            border: 1px solid #334155;
+            border-radius: 10px;
+            padding: 4px;
+            gap: 4px;
+        }
+        .lang-btn {
+            background: transparent;
+            color: #94a3b8;
+            border: none;
+            padding: 6px 14px;
+            border-radius: 7px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+        .lang-btn.active {
             background: #f97316;
             color: #0f172a;
         }
-        .btn-secondary {
-            background: #1e293b;
-            color: #38bdf8;
+        .card {
+            background: rgba(15, 23, 42, 0.88);
             border: 1px solid #334155;
+            border-radius: 20px;
+            padding: 40px 32px;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
         }
-        .footer {
+        .badge {
+            display: inline-block;
+            background: rgba(249, 115, 22, 0.14);
+            color: #fb923c;
+            border: 1px solid rgba(249, 115, 22, 0.35);
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.4px;
+            padding: 4px 12px;
+            border-radius: 999px;
+            margin-bottom: 14px;
+        }
+        h1 {
+            font-size: 2rem;
+            color: #f8fafc;
+            margin-bottom: 6px;
+        }
+        .meta {
             color: #94a3b8;
-            font-size: 0.88rem;
-            line-height: 1.6;
+            font-size: 0.9rem;
+            padding-bottom: 22px;
+            margin-bottom: 26px;
+            border-bottom: 1px solid #334155;
         }
-        .footer a {
+        .intro {
+            font-size: 1.02rem;
+            color: #cbd5e1;
+            margin-bottom: 28px;
+        }
+        .section {
+            background: rgba(30, 41, 59, 0.5);
+            border: 1px solid rgba(51, 65, 85, 0.8);
+            border-radius: 14px;
+            padding: 20px 22px;
+            margin-bottom: 16px;
+        }
+        .section h2 {
+            font-size: 1.12rem;
+            color: #f97316;
+            margin-bottom: 8px;
+        }
+        .section p, .section li {
+            color: #cbd5e1;
+            font-size: 0.96rem;
+        }
+        .section ul {
+            padding-left: 20px;
+            margin-top: 8px;
+        }
+        .section li {
+            margin-bottom: 6px;
+        }
+        a {
             color: #38bdf8;
             text-decoration: none;
         }
-        .footer a:hover { text-decoration: underline; }
+        a:hover { text-decoration: underline; }
+        .contact-box {
+            margin-top: 26px;
+            padding: 20px 22px;
+            border-radius: 14px;
+            background: rgba(249, 115, 22, 0.08);
+            border: 1px solid rgba(249, 115, 22, 0.35);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+        }
+        .contact-box p {
+            color: #e2e8f0;
+            font-size: 0.95rem;
+        }
+        .mail-btn {
+            display: inline-block;
+            background: #f97316;
+            color: #0f172a;
+            font-weight: 700;
+            font-size: 0.9rem;
+            padding: 10px 18px;
+            border-radius: 10px;
+            text-decoration: none;
+        }
+        .mail-btn:hover {
+            opacity: 0.92;
+            text-decoration: none;
+        }
+        .footer {
+            text-align: center;
+            color: #64748b;
+            font-size: 0.86rem;
+            margin-top: 28px;
+        }
+        .hidden { display: none; }
+        @media (max-width: 600px) {
+            .card { padding: 26px 18px; }
+            h1 { font-size: 1.6rem; }
+        }
     </style>
 </head>
 <body>
-    <main class="card">
-        <img src="logo.png" alt="Dagci's Games Logo" class="logo" onerror="this.style.display='none'">
-        <h1>Dagci's Games</h1>
-        <p class="subtitle">Bağımsız 3D Mobil Oyun Stüdyosu • Türkiye</p>
-
-        <section class="game-box">
-            <span class="badge">YAKINDA GOOGLE PLAY'DE</span>
-            <h2>Son Taksit: Moto Kurye Oyunu</h2>
-            <p>
-                Taksitleri ödemek için paketleri zamanında ve hasarsız yetiştir! Dinamik yağmur ve gece döngüsü,
-                yoğun şehir trafiği, bahşiş sistemi ve Garaj/Sanayi yükseltmeleriyle gerçekçi 3D moto kurye deneyimi.
-            </p>
-        </section>
-
-        <div class="links">
-            <a href="privacy.html" class="btn btn-primary">Gizlilik Politikası</a>
-            <a href="https://www.linkedin.com/in/sedatdagci" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">LinkedIn</a>
+    <div class="wrapper">
+        <div class="topbar">
+            <a href="index.html" class="back-link" id="backText">← Ana Sayfa</a>
+            <div class="lang-toggle" role="tablist" aria-label="Dil Seçimi">
+                <button class="lang-btn active" id="btn-tr" onclick="setLang('tr')">TR</button>
+                <button class="lang-btn" id="btn-en" onclick="setLang('en')">EN</button>
+            </div>
         </div>
 
+        <!-- TÜRKÇE İÇERİK -->
+        <main class="card" id="content-tr">
+            <span class="badge">DAGCI'S GAMES • YASAL BİLGİ</span>
+            <h1>Gizlilik Politikası</h1>
+            <p class="meta">Uygulama: <strong>Son Taksit: Moto Kurye Oyunu</strong> &nbsp;•&nbsp; Son Güncelleme: 28 Aralık 2026</p>
+
+            <p class="intro">
+                <strong>Dagci's Games</strong> olarak oyuncularımızın gizliliğine önem veriyoruz. Bu politika,
+                <strong>Son Taksit: Moto Kurye Oyunu</strong> mobil uygulamasını kullandığınızda hangi verilerin nasıl işlendiğini açıklar.
+            </p>
+
+            <div class="section">
+                <h2>1. Toplanan Bilgiler</h2>
+                <p>
+                    Uygulamamız doğrudan ad, soyad, ev adresi, T.C. kimlik numarası veya telefon numarası gibi kişisel bilgilerinizi
+                    talep etmez ve kendi sunucularımızda saklamaz. Ancak oyun içi reklam, analiz veya performans iyileştirme amacıyla
+                    kullanılan üçüncü taraf servisler; cihaz modeli, işletim sistemi sürümü, reklam kimliği ve çökme raporları gibi
+                    <strong>anonim ve teknik verileri</strong> işleyebilir.
+                </p>
+            </div>
+
+            <div class="section">
+                <h2>2. Üçüncü Taraf Hizmetler</h2>
+                <p>Uygulama, kararlı çalışmak ve sürdürülebilir olmak için aşağıdaki sağlayıcıların hizmetlerini kullanabilir:</p>
+                <ul>
+                    <li><a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Play Hizmetleri</a></li>
+                    <li><a href="https://support.google.com/admob/answer/6128543" target="_blank" rel="noopener noreferrer">Google AdMob</a> (reklam gösterilmesi halinde)</li>
+                    <li><a href="https://unity.com/legal/privacy-policy" target="_blank" rel="noopener noreferrer">Unity Technologies</a></li>
+                </ul>
+            </div>
+
+            <div class="section">
+                <h2>3. Verilerin Kullanım Amacı ve Güvenliği</h2>
+                <p>
+                    Anonim veriler yalnızca oyunun performansını artırmak, hataları gidermek ve (aktifse) uygun reklamları göstermek için kullanılır.
+                    Hiçbir kişisel veriniz üçüncü taraflara satılmaz veya kiralanmaz.
+                </p>
+            </div>
+
+            <div class="section">
+                <h2>4. Reklam Kimliği ve Kullanıcı Hakları</h2>
+                <p>
+                    Kişiselleştirilmiş reklamları cihazınızın <strong>Ayarlar → Google → Reklamlar</strong> bölümünden dilediğiniz zaman
+                    sıfırlayabilir veya devre dışı bırakabilirsiniz. Uygulamamız hesap oluşturma zorunluluğu getirmediği için sunucularımızda
+                    size ait bir kullanıcı profili tutulmaz.
+                </p>
+            </div>
+
+            <div class="section">
+                <h2>5. Çocukların Gizliliği</h2>
+                <p>
+                    Uygulamamız 13 yaşın altındaki çocuklardan bilerek kişisel veri toplamaz. Bir ebeveyn veya vasi olarak çocuğunuzun
+                    bizimle kişisel bilgi paylaştığını düşünüyorsanız lütfen bizimle iletişime geçin.
+                </p>
+            </div>
+
+            <div class="section">
+                <h2>6. Politika Güncellemeleri</h2>
+                <p>
+                    Bu gizlilik politikası, yeni özellikler veya yasal gereksinimler doğrultusunda zaman zaman güncellenebilir.
+                    Değişiklikler bu sayfada yayınlandığı anda yürürlüğe girer.
+                </p>
+            </div>
+
+            <div class="contact-box">
+                <p><strong>İletişim:</strong> Sorularınız veya gizlilik talepleriniz için bize yazabilirsiniz.</p>
+                <a href="mailto:dagcisedat@gmail.com" class="mail-btn">dagcisedat@gmail.com</a>
+            </div>
+        </main>
+
+        <!-- ENGLISH CONTENT -->
+        <main class="card hidden" id="content-en">
+            <span class="badge">DAGCI'S GAMES • LEGAL</span>
+            <h1>Privacy Policy</h1>
+            <p class="meta">App: <strong>Son Taksit: Moto Kurye Oyunu</strong> &nbsp;•&nbsp; Last Updated: December 28, 2026</p>
+
+            <p class="intro">
+                At <strong>Dagci's Games</strong>, we value our players' privacy. This policy explains how information is handled when you use
+                the <strong>Son Taksit: Moto Kurye Oyunu</strong> mobile application.
+            </p>
+
+            <div class="section">
+                <h2>1. Information We Collect</h2>
+                <p>
+                    Our application does not directly request or store personally identifiable information such as your name, address,
+                    or phone number on our own servers. However, third-party services used for ads, analytics, or stability may process
+                    <strong>anonymous technical data</strong> such as device model, OS version, advertising ID, and crash logs.
+                </p>
+            </div>
+
+            <div class="section">
+                <h2>2. Third-Party Services</h2>
+                <p>The application may use the following third-party providers:</p>
+                <ul>
+                    <li><a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Play Services</a></li>
+                    <li><a href="https://support.google.com/admob/answer/6128543" target="_blank" rel="noopener noreferrer">Google AdMob</a> (if ads are enabled)</li>
+                    <li><a href="https://unity.com/legal/privacy-policy" target="_blank" rel="noopener noreferrer">Unity Technologies</a></li>
+                </ul>
+            </div>
+
+            <div class="section">
+                <h2>3. Data Usage & Security</h2>
+                <p>
+                    Anonymous data is used solely to improve app performance, fix bugs, and serve ads (when active).
+                    We do not sell or rent your personal data to third parties.
+                </p>
+            </div>
+
+            <div class="section">
+                <h2>4. Advertising ID & User Rights</h2>
+                <p>
+                    You can reset or opt out of personalized ads at any time via your device's <strong>Settings → Google → Ads</strong> menu.
+                    Because our game does not require account registration, no personal user profile is stored on our servers.
+                </p>
+            </div>
+
+            <div class="section">
+                <h2>5. Children's Privacy</h2>
+                <p>
+                    Our application does not knowingly collect personally identifiable information from children under 13.
+                    If you believe your child has provided personal information, please contact us immediately.
+                </p>
+            </div>
+
+            <div class="section">
+                <h2>6. Changes to This Policy</h2>
+                <p>
+                    This Privacy Policy may be updated from time to time due to new features or legal requirements.
+                    Changes take effect as soon as they are posted on this page.
+                </p>
+            </div>
+
+            <div class="contact-box">
+                <p><strong>Contact:</strong> Feel free to reach out with any questions or privacy requests.</p>
+                <a href="mailto:dagcisedat@gmail.com" class="mail-btn">dagcisedat@gmail.com</a>
+            </div>
+        </main>
+
         <footer class="footer">
-            <p>İletişim & Destek: <a href="mailto:dagcisedat@gmail.com">dagcisedat@gmail.com</a></p>
-            <p>© 2026 Dagci's Games</p>
+            © 2026 Dagci's Games • dagcisgames.github.io
         </footer>
-    </main>
+    </div>
+
+    <script>
+        function setLang(lang) {
+            const trContent = document.getElementById('content-tr');
+            const enContent = document.getElementById('content-en');
+            const trBtn = document.getElementById('btn-tr');
+            const enBtn = document.getElementById('btn-en');
+            const backText = document.getElementById('backText');
+
+            if (lang === 'en') {
+                trContent.classList.add('hidden');
+                enContent.classList.remove('hidden');
+                trBtn.classList.remove('active');
+                enBtn.classList.add('active');
+                backText.textContent = '← Home';
+                document.documentElement.lang = 'en';
+            } else {
+                enContent.classList.add('hidden');
+                trContent.classList.remove('hidden');
+                enBtn.classList.remove('active');
+                trBtn.classList.add('active');
+                backText.textContent = '← Ana Sayfa';
+                document.documentElement.lang = 'tr';
+            }
+        }
+    </script>
 </body>
 </html>
